@@ -71,3 +71,12 @@ header .bar{min-height:70px}.brand{font-size:17px;gap:6px}.brand svg{width:34px}
 dialog{padding:24px 18px}.empty{padding:32px 14px}
 }
 @media(max-width:380px){#admin svg{display:none}.heading{flex-wrap:wrap}.search input{font-size:14px}}
+.exports,.download-options{display:flex;gap:10px}
+.download-options{flex-direction:column;margin-top:20px}
+.warning{padding:12px;background:#fff2ed;color:#913522;border-radius:8px}
+#excel:disabled,.download-options button:disabled{cursor:not-allowed}
+@media(max-width:620px){
+ .heading{flex-wrap:wrap;gap:12px;margin-bottom:12px}
+ .exports{width:100%}.exports button{flex:1;padding:10px}
+ .exports #reload{font-size:14px}
+}

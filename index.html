@@ -5,7 +5,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
 <title>Tiểu luận võ sinh · Phật Quang Quyền</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=export1">
 <header><div class="wrap bar">
 <a class="brand" href="./"><svg viewBox="0 0 48 48" width="44" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="24" cy="24" r="22"/><path d="M24 32Q10 29 10 17Q23 18 24 32Q25 18 38 17Q38 29 24 32ZM19 21Q19 16 24 10Q29 16 29 21M11 32Q24 38 37 32"/></svg><div>Phật Quang Quyền<small>THƯ VIỆN MÔN PHÁI</small></div></a>
 <button id="admin"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Quản lý bài</button>
@@ -22,11 +22,14 @@
 <select id="club" aria-label="Lọc theo võ đường"><option value="">Tất cả võ đường</option></select>
 <select id="belt" aria-label="Lọc theo cấp đai"><option value="">Tất cả cấp đai</option></select>
 </div>
-<div class="bar heading"><h2>Danh mục tiểu luận <span id="count">0</span></h2><button class="soft" id="reload">↻ &nbsp; Làm mới</button></div>
+<div class="bar heading"><h2>Danh mục tiểu luận <span id="count">0</span></h2><div class="exports">
+<button class="soft" id="reload">↻ &nbsp; Làm mới</button>
+<button id="excel" disabled><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Xuất Excel</button>
+</div></div>
 <div id="progress" role="status"></div><progress id="meter" aria-label="Tiến độ đồng bộ"></progress>
 <div id="result"></div><div id="more"></div>
 <footer>Phật Quang Quyền &nbsp; · &nbsp; Thư viện tiểu luận</footer>
 </div></main>
 <dialog id="dialog"><button id="close" aria-label="Đóng">×</button><div id="panel"></div><p id="err" role="alert"></p></dialog>
-<script src="app.js"></script>
+<script src="app.js?v=export1"></script>
 </html>

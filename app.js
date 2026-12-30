@@ -66,10 +66,18 @@ function person(r){
 }
 document.addEventListener('error',e=>{if(e.target.matches?.('.avatar img')){e.target.nextElementSibling.hidden=false;e.target.remove()}},true);
 const book='<svg width="58" height="50" viewBox="0 0 60 50" fill="none" stroke="currentColor" stroke-width="2"><path d="M30 14Q20 6 5 9V39Q21 36 30 43Q39 36 55 39V9Q40 6 30 14V43M12 17q6-1 12 2m-12 6q6-1 12 2m12-8q6-3 12-2m-12 10q6-3 12-2"/></svg>';
-function show(){
+function catalog(){
  const q=fold($('query').value),c=$('club').value,b=$('belt').value;
  const all=[...lists.values()].flat();
- const results=all.filter(r=>(!c||r.cid===c)&&(!b||r.belt===b)&&(!q||fold(r.name).includes(q)||fold(r.title).includes(q))).sort((x,y)=>cmp(x.title,y.title)||cmp(x.name,y.name));
+ all.sort((x,y)=>cmp(x.title,y.title)||cmp(x.name,y.name));
+ const results=all.filter(r=>(!c||r.cid===c)&&(!b||r.belt===b)&&(!q||fold(r.name).includes(q)||fold(r.title).includes(q)));
+ const filtered=Boolean(q||c||b);
+ return {results,filtered,all};
+}
+function show(){
+ const {results,all,filtered}=catalog(),c=$('club').value;
+ $('excel').disabled=loading||!all.length;
+ $('excel').title=loading?'Đang tổng hợp danh sách võ đường':all.length?'Tải danh sách tiểu luận (.xlsx)':'Chưa có bài để xuất';
  $('count').textContent=results.length;
  const n=clubs.length,done=lists.size;
  $('progress').textContent=loading?'Đang tổng hợp · '+done+'/'+n+' võ đường':n?'Đã tải '+done+'/'+n+' võ đường'+(failed.size?' · Chưa đọc được '+clubs.filter(t=>failed.has(String(t.id))).map(t=>t.name).join(', ')+'. Hãy thử lại.':''):'Không tải được danh sách võ đường. Hãy thử lại.';
@@ -77,7 +85,7 @@ function show(){
  if(n){$('meter').max=n;$('meter').value=done}
  const out=$('result');out.replaceChildren();$('more').replaceChildren();
  if(!results.length){
-  const wait=loading&&(!c||!lists.has(c)),filter=q||c||b,partial=failed.size||!n;
+  const wait=loading&&(!c||!lists.has(c)),filter=filtered,partial=failed.size||!n;
   const heading=wait?'Đang tìm bài tiểu luận…':filter?'Chưa có bài phù hợp':partial?'Danh sách chưa đầy đủ':'Chưa có bài tiểu luận';
   const detail=wait?'Bạn có thể chọn võ đường để ưu tiên tải hoặc đăng nhập để thêm bài.':filter?'Thử đổi từ khóa hoặc bỏ bộ lọc.':partial?'Một số dữ liệu chưa tải được.':'Chọn võ đường và đăng nhập để gắn bài đầu tiên với hồ sơ võ sinh.';
   out.innerHTML='<div class="empty">'+book+'<h3>'+heading+'</h3><p>'+detail+'</p><button id="emptyAction">'+(filter?'Xóa bộ lọc':partial&&!wait?'Thử lại':'+ Thêm tiểu luận')+'</button></div>';
@@ -215,3 +223,28 @@ $('admin').onclick=manage;
 sync(true);
 
 
+
+$('excel').onclick=()=>{
+ const {results,all,filtered}=catalog();
+ if(loading||!all.length)return;
+ const missing=clubs.filter(c=>failed.has(String(c.id))).map(c=>c.name);
+ const warning=missing.length?'<p class="warning">Danh sách chưa đầy đủ. Chưa tải được '+esc(missing.join(', '))+'. Bạn có thể đóng cửa sổ và bấm Làm mới để thử lại.</p>':'';
+ panel('Xuất danh sách Excel',warning+
+  '<p>Tệp .xlsx gồm tên bài, họ tên võ sinh, võ đường, cấp đai môn phái và liên kết mở bài trên Google Drive.</p>'+
+  '<div class="download-options">'+
+  (filtered?'<button id="filteredExport" '+(results.length?'':'disabled')+'>Tải kết quả đã lọc ('+results.length+' bài)</button>':'')+
+  '<button id="allExport" class="'+(filtered&&results.length?'soft':'')+'">Tải '+(missing.length?'danh sách hiện có':'toàn bộ')+' ('+all.length+' bài)</button></div>');
+ async function download(rows,subset){
+  if(busy)return;
+  lock(true);
+  try{
+   const {saveExcel}=await import('./excel.js?v=1');
+   saveExcel(rows.map(r=>({name:r.name,title:r.title,club:r.club,belt:r.belt,url:drive(r.url)})),subset,missing);
+   dialog.close();
+  }catch{
+   $('err').textContent='Chưa tạo được tệp Excel. Vui lòng tải lại trang và thử lại.';
+  }finally{lock(false);if(filtered&&!results.length)$('filteredExport').disabled=true}
+ }
+ $('allExport').onclick=()=>download(all,false);
+ if(filtered)$('filteredExport').onclick=()=>download(results,true);
+};

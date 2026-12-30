@@ -25,3 +25,9 @@ Tìm theo họ tên hoặc nhan đề, có dấu hoặc không dấu. Có thể 
 ## Chạy thử
 
 Chạy `python -m http.server 3000 --bind 127.0.0.1` từ thư mục repo rồi mở http://127.0.0.1:3000/. Trang dùng API thật. Không nhập dữ liệu giả vào hồ sơ thật.
+
+## Xuất danh sách Excel
+
+Sau khi trang tổng hợp xong, chọn **Xuất Excel → Tải toàn bộ**. Nếu đang tìm kiếm hoặc lọc theo võ đường, cấp đai, bạn có thể chọn **Tải kết quả đã lọc**. Tệp bao gồm cả các bài chưa hiển thị trên màn hình. Trong cột Google Drive, bấm **Mở bài trên Drive** để đọc bài theo quyền được cấp.
+
+Nếu một số võ đường chưa tải được, trang sẽ cảnh báo trước khi xuất và ghi tên các võ đường đó ở cuối bảng. Bấm **Làm mới** để thử tải đủ. Khi chưa có bài nào, nút xuất được vô hiệu hóa. Tệp được tạo trong trình duyệt và chỉ chứa danh sách cùng liên kết, không kèm tài liệu gốc.
