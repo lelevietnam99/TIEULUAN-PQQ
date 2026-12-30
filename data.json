@@ -1,0 +1,235 @@
+{
+  "status": "success",
+  "updatedAt": "2026-12-30T11:43:58+00:00",
+  "clubs": [
+    {
+      "id": 1,
+      "name": "CLB Bảo Quang"
+    },
+    {
+      "id": 2,
+      "name": "CLB Phúc Minh"
+    },
+    {
+      "id": 3,
+      "name": "CLB Đại học Ngân hàng"
+    },
+    {
+      "id": 4,
+      "name": "CLB Đăng Quang"
+    },
+    {
+      "id": 5,
+      "name": "CLB Định Quang"
+    },
+    {
+      "id": 6,
+      "name": "CLB Linh Thông"
+    },
+    {
+      "id": 7,
+      "name": "CLB Long Đức - Võ Đường Phước Quang"
+    },
+    {
+      "id": 8,
+      "name": "CLB Nguyễn Bỉnh Khiêm"
+    },
+    {
+      "id": 9,
+      "name": "CLB Nguyễn Trãi"
+    },
+    {
+      "id": 10,
+      "name": "CLB Phước Quang - Võ Đường Phước Quang"
+    },
+    {
+      "id": 11,
+      "name": "CLB Phước Quang 2 - Võ Đường Phước Quang"
+    },
+    {
+      "id": 12,
+      "name": "CLB Quang Phúc"
+    },
+    {
+      "id": 13,
+      "name": "CLB Quận 7"
+    },
+    {
+      "id": 14,
+      "name": "CLB Quân khu 7 - Lớp 357"
+    },
+    {
+      "id": 15,
+      "name": "CLB Tây Ninh"
+    },
+    {
+      "id": 16,
+      "name": "CLB Thái Minh"
+    },
+    {
+      "id": 17,
+      "name": "CLB Trần Đại Nghĩa"
+    },
+    {
+      "id": 18,
+      "name": "CLB Xuân Lộc - Võ Đường Phước Quang"
+    },
+    {
+      "id": 19,
+      "name": "Võ đường Hồng Quang"
+    },
+    {
+      "id": 20,
+      "name": "Võ đường Hồng Quang - CLB Bửu Lâm"
+    },
+    {
+      "id": 21,
+      "name": "Võ Đường Trí Vũ"
+    },
+    {
+      "id": 22,
+      "name": "CLB Võ cổ truyền Chùa Huệ Lâm"
+    },
+    {
+      "id": 23,
+      "name": "CLB Khánh Minh - Gia Lai"
+    },
+    {
+      "id": 24,
+      "name": "CLB võ cổ truyền Tiến Quang"
+    },
+    {
+      "id": 25,
+      "name": "CLB võ cổ truyền TP Vinh 1"
+    },
+    {
+      "id": 26,
+      "name": "CLB võ cổ truyền TP Vinh 2"
+    },
+    {
+      "id": 27,
+      "name": "CLB Võ cổ truyền Vũ Minh"
+    },
+    {
+      "id": 28,
+      "name": "CLB võ cổ truyền Xanh Tuệ Đức"
+    },
+    {
+      "id": 29,
+      "name": "Võ đường Viên Quang"
+    },
+    {
+      "id": 30,
+      "name": "CLB Bắc Ninh"
+    },
+    {
+      "id": 31,
+      "name": "CLB Đông Quang"
+    },
+    {
+      "id": 32,
+      "name": "CLB Hải Dương"
+    },
+    {
+      "id": 33,
+      "name": "CLB Hải Lâm"
+    },
+    {
+      "id": 34,
+      "name": "CLB Hải Phòng"
+    },
+    {
+      "id": 35,
+      "name": "CLB Hoàng Xá"
+    },
+    {
+      "id": 36,
+      "name": "CLB Hưng Long - Thái Bình"
+    },
+    {
+      "id": 37,
+      "name": "CLB Linh Quang"
+    },
+    {
+      "id": 38,
+      "name": "CLB Linh Sơn - Thái Nguyên"
+    },
+    {
+      "id": 39,
+      "name": "CLB Mễ Trì"
+    },
+    {
+      "id": 40,
+      "name": "CLB Ninh Bình"
+    },
+    {
+      "id": 41,
+      "name": "CLB Trung Minh"
+    },
+    {
+      "id": 42,
+      "name": "CLB Võ cổ truyền chùa Hương Lâm"
+    },
+    {
+      "id": 43,
+      "name": "CLB võ cổ truyền Kim Liên"
+    },
+    {
+      "id": 44,
+      "name": "CLB võ cổ truyền Việt Nam tại Nhật Bản - Khu vực Kanagawa"
+    },
+    {
+      "id": 45,
+      "name": "CLB võ cổ truyền Việt Nam tại Nhật Bản - Osaka"
+    },
+    {
+      "id": 46,
+      "name": "CLB Quân khu 7 - Lớp 246"
+    },
+    {
+      "id": 47,
+      "name": "CLB Đạo Minh"
+    },
+    {
+      "id": 48,
+      "name": "CLB VCT Việt Nam tại Hàn Quốc - Tổ Deagu"
+    },
+    {
+      "id": 49,
+      "name": "CLB Huy Minh - Quảng Ngãi"
+    },
+    {
+      "id": 50,
+      "name": "CLB võ cổ truyền Việt Nam tại Nhật Bản - Khu vực Aichi"
+    },
+    {
+      "id": 51,
+      "name": "CLB Linh Bửu - Võ Đường Phước Quang"
+    },
+    {
+      "id": 52,
+      "name": "CLB Pháp Minh"
+    },
+    {
+      "id": 53,
+      "name": "CLB Thiện Minh"
+    },
+    {
+      "id": 54,
+      "name": "CLB Phong Minh - Đắk Lắk"
+    },
+    {
+      "id": 55,
+      "name": "CLB Trí Minh - Malaysia"
+    },
+    {
+      "id": 56,
+      "name": "CLB Tân Ninh - Đà Nẵng"
+    },
+    {
+      "id": 57,
+      "name": "Võ đường Đạo Quang"
+    }
+  ],
+  "data": []
+}
