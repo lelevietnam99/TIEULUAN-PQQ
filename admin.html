@@ -36,18 +36,18 @@
 <section class="snapshot">
 <h2>Cập nhật thư viện</h2>
 <p class="meta">Tổng hợp dữ liệu từ tất cả võ đường rồi xuất bản danh sách mới. Nếu thiếu võ đường, hệ thống giữ bản trước.</p>
-<label class="allow"><input type="checkbox" id="allow"> Cho phép danh sách trống nếu đã gỡ bài cuối cùng</label>
+<details><summary>Tùy chọn khi đã gỡ bài cuối cùng</summary><label class="allow"><input type="checkbox" id="allow" autocomplete="off"> Cho phép công bố danh sách trống</label></details>
 <div class="actions">
 <button id="run" type="button">Cập nhật dữ liệu</button>
 <button class="soft" id="logout" type="button">Đăng xuất</button>
 </div>
 </section>
 </div>
-<details class="snapshot" open><summary>Cập nhật dữ liệu qua GitHub</summary><p>Dành cho người có quyền ghi. Chọn Run workflow trên nhánh main rồi xác nhận. Chỉ cho phép danh sách trống nếu đã gỡ bài cuối cùng.</p><a class="btn" id="manual" href="https://github.com/lelevietnam99/TIEULUAN-PQQ/actions/workflows/cap-nhat.yml" target="_blank" rel="noopener">Mở GitHub Actions ↗</a></details><footer>Chỉ đưa lên thư viện những bài được phép công khai. Tệp JSON được lưu trong lịch sử GitHub. Chủ tài liệu quản lý quyền truy cập.</footer>
+<details class="snapshot" id="fallback" open><summary>Cập nhật dữ liệu qua GitHub</summary><p>Dành cho người có quyền ghi. Chọn Run workflow trên nhánh main rồi xác nhận. Chỉ cho phép danh sách trống nếu đã gỡ bài cuối cùng.</p><a class="btn" id="manual" href="https://github.com/lelevietnam99/TIEULUAN-PQQ/actions/workflows/cap-nhat.yml" target="_blank" rel="noopener">Mở GitHub Actions ↗</a></details><footer>Chỉ đưa lên thư viện những bài được phép công khai. Tệp JSON được lưu trong lịch sử GitHub. Chủ tài liệu quản lý quyền truy cập.</footer>
 </main>
 <dialog id="dialog"><button id="close" aria-label="Đóng">×</button><div id="panel"></div><p id="err" role="alert"></p></dialog>
 <script src="links.js?v=1"></script>
-<script src="admin.js?v=orbit7"></script>
+<script src="admin.js?v=orbit8"></script>
 </html>
 
 
