@@ -1,7 +1,7 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const endpoint='https://script.google.com/macros/s/AKfycbxf7EpRIQujZ8w7xT0xWEqXpoRNLdWihfTkwwgUouzV2fq4tb9_CDCMfpgzddNTaXWa/exec';
-if(endpoint){ $('access').hidden=false; document.querySelector('details').open=false; }
+if(endpoint){ $('access').hidden=false; document.querySelector('details.snapshot').open=false; }
 if(!endpoint){
  $('private').hidden=false;
  $('run').closest('section').hidden=true;
@@ -66,6 +66,10 @@ check();
 
 }else{
 let session='',expires,timer,waiting=false,version='',checking=false,epoch=0;
+function running(on){
+ $('run').disabled=on;$('allow').disabled=on;
+ $('run').textContent=on?'Đang cập nhật…':'Cập nhật dữ liệu';
+}
 function message(text,kind=''){
  $('state').textContent=text;
  $('state').dataset.kind=kind;
@@ -86,7 +90,7 @@ function leave(note){
  const old=session;
  epoch++;session='';waiting=false;checking=false;version='';
  clearInterval(timer);clearTimeout(expires);
- $('allow').checked=false;$('run').disabled=false;$('check').disabled=false;
+ $('allow').checked=false;running(false);$('check').disabled=false;
  $('private').hidden=true;$('access').hidden=false;
  $('login').reset();$('feedback').textContent=note;
  if(old)request('logout',{session:old}).catch(()=>{});
@@ -109,7 +113,7 @@ $('login').onsubmit=async e=>{
  finally{$('submit').disabled=false}
 };
 function finish(text,kind){
- waiting=false;clearInterval(timer);$('run').disabled=false;message(text,kind);
+ waiting=false;clearInterval(timer);running(false);message(text,kind);
 }
 async function check(){
  if(checking||!session)return;
@@ -122,10 +126,12 @@ async function check(){
   if(!r.ok||d.status!=='success'||!Array.isArray(d.clubs)||!Array.isArray(d.data)||!Date.parse(d.updatedAt))throw Error();
   $('clubs').textContent=d.clubs.length;$('essays').textContent=d.data.length;
   $('last').textContent=new Date(d.updatedAt).toLocaleString('vi-VN');
-  if(waiting&&version&&Date.parse(d.updatedAt)>Date.parse(version))finish('Đã công bố bản mới.','ok');
+  if(waiting&&version&&Date.parse(d.updatedAt)>Date.parse(version)){
+   version=d.updatedAt;finish('Đã cập nhật thư viện. Bản mới có '+d.data.length+' bài từ danh sách '+d.clubs.length+' võ đường.','ok');return;
+  }
   version=d.updatedAt;
-  if(!waiting)message('Thư viện đang sử dụng bản dữ liệu này.','ok');
-  else message('Đang chờ công bố danh sách mới. Bạn có thể đóng trang sau khi yêu cầu đã được tiếp nhận.');
+  if(!waiting&&!$('run').disabled)message('Thư viện đang sử dụng bản dữ liệu này.','ok');
+  else if(waiting)message('Đang chờ công bố danh sách mới. Bạn có thể đóng trang sau khi yêu cầu đã được tiếp nhận.');
  }catch{if(now===epoch)message('Chưa đọc được bản công khai. Hãy kiểm tra lại.','error')}
  finally{if(now===epoch){checking=false;$('check').disabled=false}}
 }
@@ -133,10 +139,12 @@ $('check').onclick=check;
 $('run').onclick=async()=>{
  if(!session||waiting||$('run').disabled)return;
  const now=epoch;
- $('run').disabled=true;
+ const allowEmpty=$('allow').checked;
+ if(allowEmpty&&!confirm('Nếu không còn bài nào ở nguồn, thư viện sẽ công bố danh sách trống. Bạn đã chủ động gỡ bài cuối cùng?')){$('allow').checked=false;return}
+ $('allow').checked=false;running(true);
  message('Đang gửi yêu cầu…');
  try{
-  await request('refresh',{allowEmpty:$('allow').checked});
+  await request('refresh',{allowEmpty});
   if(now!==epoch)return;
   $('allow').checked=false;waiting=true;
   message('Đã nhận yêu cầu. Đang tổng hợp các võ đường…');
@@ -145,7 +153,12 @@ $('run').onclick=async()=>{
    if(Date.now()>until)finish('Chưa thấy bản mới. Hãy kiểm tra lại kết quả trước khi chạy tiếp.','error');
    else if(!document.hidden)check();
   },20000);
- }catch(e){if(now===epoch)finish(e instanceof SyntaxError?'Không đọc được phản hồi. Hãy kiểm tra lại.':e.message,'error')}
+ }catch(e){
+  if(now!==epoch)return;
+  const missing=e.message.includes('Chưa cấu hình quyền cập nhật tiểu luận');
+  finish(missing?'Apps Script thiếu ESSAY_ACTIONS_TOKEN. Chủ dự án cần thêm token có quyền Actions đọc và ghi cho TIEULUAN-PQQ. Trong lúc chờ, bạn có thể cập nhật qua GitHub bên dưới.':e instanceof SyntaxError||e instanceof TypeError?'Chưa nhận được phản hồi. Hãy kiểm tra trạng thái trước khi thử lại.':e.message,'error');
+  if(missing)document.querySelector('details.snapshot').open=true;
+ }
 };
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&waiting)check()});
 window.addEventListener('pagehide',()=>{if(session)leave('')});
