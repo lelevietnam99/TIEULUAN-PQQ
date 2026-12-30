@@ -80,3 +80,25 @@ dialog{padding:24px 18px}.empty{padding:32px 14px}
  .exports{width:100%}.exports button{flex:1;padding:10px}
  .exports #reload{font-size:14px}
 }
+footer a{color:var(--ink);font-weight:600}
+.back{color:white;text-decoration:none;font-size:14px}
+.console{max-width:780px;padding:42px 0}
+.console h1{font-size:clamp(34px,6vw,54px);letter-spacing:-1px}
+.snapshot{margin-top:22px;background:white;padding:26px;border:1px solid var(--line);border-radius:16px}
+.snapshot .bar{flex-wrap:wrap}
+.snapshot ol{padding-left:22px}.snapshot li{padding:4px 0 4px 5px}
+.snapshot li::marker{color:var(--red);font-weight:bold}
+.figures{display:grid;grid-template-columns:1fr 1fr 2fr;gap:10px;margin-top:20px}
+.figures div{background:#f0f5ef;padding:16px;border-radius:9px}
+.figures span{color:var(--muted);font-size:14px}
+.figures b{display:block;font-size:22px;margin-top:6px}
+#last{font-size:17px}
+#state,.snapshot .meta{font-size:14px;margin-top:16px;color:var(--muted)}
+#state[data-kind="error"]{color:#9e401e}
+#state[data-kind="ok"]{color:#135946;font-weight:bold}
+.console footer{margin-top:24px}
+@media(max-width:600px){
+ .console{padding:26px 0}.snapshot{padding:16px}.figures{grid-template-columns:1fr 1fr}
+ .figures div:last-child{grid-column:1/-1}.figures div{padding:10px}
+ .snapshot .soft{padding:9px}.snapshot .actions{display:grid}
+}

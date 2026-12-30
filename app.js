@@ -5,8 +5,8 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const fold=s=>String(s??'').toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/đ/g,'d').trim().replace(/\s+/g,' ');
 const cmp=(a,b)=>a.localeCompare(b,'vi',{numeric:true});
-let clubs=[], session=null, busy=false, limit=24, loading=false, queue=[], failed=new Set();
-const lists=new Map(), stamps=new Map();
+let clubs=[],session=null,busy=false,limit=24,loading=false,updatedAt='',loadError=false;
+const lists=new Map();
 function drive(value){
  try{
   const u=new URL(value);
@@ -21,9 +21,9 @@ function photo(s){
  if(id)return 'https://drive.google.com/thumbnail?sz=w240&id='+id;
  return /^https:\/\/(?:[\w-]+\.)*googleusercontent\.com\//i.test(s)?s:'';
 }
-async function api(data,post=false){
- const response=await fetch(API+(post?'':'?'+new URLSearchParams(data)),{
-  ...(post?{method:'POST',body:JSON.stringify(data)}:{}),credentials:'omit',signal:AbortSignal.timeout(60000)
+async function api(data){
+ const response=await fetch(API,{
+  method:'POST',body:JSON.stringify(data),credentials:'omit',signal:AbortSignal.timeout(60000)
  });
  if(!response.ok)throw Error('Máy chủ tạm thời không phản hồi.');
  const d=await response.json();
@@ -39,27 +39,11 @@ function parse(d){
   return {id:r.id,version:r.version,name:get(key('name')),birth:get(key('birth')).match(/\d{4}/)?.[0]||'',belt:get(key('belt'))||'Chưa cập nhật',club:d.club.name,cid:String(d.club.id),image:photo(get(key('photo'))),title:get(TITLE),url:get(LINK)};
  });
 }
-// Chỉ giữ bài công khai trong tab hiện tại. Mật khẩu và phiên quản trị không ghi vào bộ nhớ trình duyệt.
-const cacheName='pqq-thesis-public-v1';
-function remember(id,entries){
- try{sessionStorage.setItem(cacheName+':'+id,JSON.stringify({at:Date.now(),entries}))}catch{}
-}
-function cached(id){
- try{
-  const item=JSON.parse(sessionStorage.getItem(cacheName+':'+id));
-  if(item && Date.now()-item.at<180000 && Array.isArray(item.entries))return item.entries;
- }catch{}
-}
-function replaceClub(id,rows,persist=true){
- const entries=rows.filter(r=>r.url).map(({name,club,cid,belt,image,title,url})=>({name,club,cid,belt,image,title,url}));
- lists.set(String(id),entries);
- if(persist)remember(id,entries);
- failed.delete(String(id));
+function refreshBelts(){
  const belts=[...new Set([...lists.values()].flat().map(v=>v.belt))].sort(cmp);
  const current=$('belt').value;
  $('belt').replaceChildren(new Option('Tất cả cấp đai',''),...belts.map(b=>new Option(b,b)));
  if(belts.includes(current))$('belt').value=current;
- show();
 }
 function person(r){
  return '<div class="person"><span class="avatar">'+(r.image?'<img src="'+esc(r.image)+'" loading="lazy" alt="">':'')+'<span '+(r.image?'hidden':'')+'>'+esc(r.name.split(' ').pop()[0]||'?')+'</span></span><div><strong>'+esc(r.name)+'</strong><div class="meta">'+esc(r.club)+'<br>Cấp đai môn phái · '+esc(r.belt)+'</div></div></div>';
@@ -75,19 +59,20 @@ function catalog(){
  return {results,filtered,all};
 }
 function show(){
- const {results,all,filtered}=catalog(),c=$('club').value;
+ const {results,all,filtered}=catalog();
  $('excel').disabled=loading||!all.length;
- $('excel').title=loading?'Đang tổng hợp danh sách võ đường':all.length?'Tải danh sách tiểu luận (.xlsx)':'Chưa có bài để xuất';
+ $('excel').title=loading?'Đang tải danh sách tiểu luận':all.length?'Tải danh sách tiểu luận (.xlsx)':'Chưa có bài để xuất';
  $('count').textContent=results.length;
- const n=clubs.length,done=lists.size;
- $('progress').textContent=loading?'Đang tổng hợp · '+done+'/'+n+' võ đường':n?'Đã tải '+done+'/'+n+' võ đường'+(failed.size?' · Chưa đọc được '+clubs.filter(t=>failed.has(String(t.id))).map(t=>t.name).join(', ')+'. Hãy thử lại.':''):'Không tải được danh sách võ đường. Hãy thử lại.';
+ const partial=loadError&&!updatedAt;
+ const version=updatedAt?'Cập nhật '+new Date(updatedAt).toLocaleString('vi-VN')+' · '+clubs.length+' võ đường':'';
+ $('progress').textContent=loading?'Đang tải danh sách…':loadError?(version?version+' · Không tải được bản mới, đang giữ bản trước.':'Không tải được danh sách. Hãy thử lại.'):version;
  $('meter').hidden=!loading;
- if(n){$('meter').max=n;$('meter').value=done}
  const out=$('result');out.replaceChildren();$('more').replaceChildren();
  if(!results.length){
-  const wait=loading&&(!c||!lists.has(c)),filter=filtered,partial=failed.size||!n;
-  const heading=wait?'Đang tìm bài tiểu luận…':filter?'Chưa có bài phù hợp':partial?'Danh sách chưa đầy đủ':'Chưa có bài tiểu luận';
-  const detail=wait?'Bạn có thể chọn võ đường để ưu tiên tải hoặc đăng nhập để thêm bài.':filter?'Thử đổi từ khóa hoặc bỏ bộ lọc.':partial?'Một số dữ liệu chưa tải được.':'Chọn võ đường và đăng nhập để gắn bài đầu tiên với hồ sơ võ sinh.';
+  const wait=loading,filter=filtered;
+  const heading=wait?'Đang tải danh sách…':partial?'Chưa kết nối được thư viện':filter?'Chưa có bài phù hợp':'Chưa có bài tiểu luận';
+  const detail=wait?'':partial?'Vui lòng kiểm tra kết nối và thử lại.':filter?'Thử đổi từ khóa hoặc bỏ bộ lọc.':'Danh sách công khai hiện chưa có bài. Quản trị viên có thể thêm bài rồi cập nhật dữ liệu.';
+  if(wait){out.innerHTML='<div class="empty">'+book+'<h3>'+heading+'</h3></div>';return}
   out.innerHTML='<div class="empty">'+book+'<h3>'+heading+'</h3><p>'+detail+'</p><button id="emptyAction">'+(filter?'Xóa bộ lọc':partial&&!wait?'Thử lại':'+ Thêm tiểu luận')+'</button></div>';
   $('emptyAction').onclick=filter?()=>{$('query').value=$('club').value=$('belt').value='';reset()}:partial&&!wait?()=>sync():manage;
  }
@@ -100,44 +85,35 @@ function show(){
   const more=document.createElement('button');more.textContent='Xem thêm';more.onclick=()=>{limit+=24;show()};$('more').append(more);
  }
 }
-async function worker(){
- while(queue.length){
-  const c=queue.shift(),id=String(c.id),stamp=stamps.get(id);
-  try{
-   const data=await api({action:'view',id});
-   if(stamps.get(id)===stamp)replaceClub(id,parse(data));
-  }catch{if(stamps.get(id)===stamp)failed.add(id)}
- }
-}
-async function sync(useCache=false){
+// Mở trang và làm mới chỉ đọc bản công khai, không truy vấn từng CLB.
+async function sync(){
  if(loading)return;
- loading=true;$('reload').disabled=true;failed.clear();show();
+ loading=true;$('reload').disabled=true;show();
  try{
-  const d=await api({action:'clubs'});
-  clubs=d.clubs.sort((a,b)=>cmp(a.name,b.name));
+  const response=await fetch('./data.json',{cache:'no-store',signal:AbortSignal.timeout(20000)});
+  if(!response.ok)throw Error();
+  const d=await response.json();
+  if(d.status!=='success'||!Array.isArray(d.clubs)||!d.clubs.length||!Array.isArray(d.data)||!Number.isFinite(Date.parse(d.updatedAt)))throw Error();
+  const next=d.clubs.sort((a,b)=>cmp(a.name,b.name));
+  const names=new Map(next.map(c=>[String(c.id),c.name]));
+  const groups=new Map(next.map(c=>[String(c.id),[]]));
+  for(const r of d.data){
+   const cid=String(r.cid);
+   if(!groups.has(cid)||!r.name||!drive(r.url))throw Error();
+   groups.get(cid).push({...r,cid,club:names.get(cid),image:photo(r.image||'')});
+  }
   const prev=$('club').value;
+  clubs=next;
+  lists.clear();
+  for(const [id,entries] of groups)lists.set(id,entries);
   $('club').replaceChildren(new Option('Tất cả võ đường',''),...clubs.map(c=>new Option(c.name,c.id)));
-  if(clubs.some(c=>String(c.id)===prev))$('club').value=prev;
-  lists.clear();queue=[];
-  for(const c of clubs){
-   const entries=useCache?cached(c.id):null;
-   if(entries)replaceClub(c.id,entries,false);
-   else queue.push(c);
-  }
-  prioritize();show();
-  await Promise.all(Array.from({length:4},worker));
-  if(failed.size){
-   queue=clubs.filter(c=>failed.has(String(c.id)));
-   await Promise.all([worker(),worker()]);
-  }
- }catch{clubs=[];lists.clear()}
+  if(names.has(prev))$('club').value=prev;
+  updatedAt=d.updatedAt;loadError=false;
+  refreshBelts();
+ }catch{loadError=true}
  finally{loading=false;$('reload').disabled=false;show()}
 }
-function prioritize(){
- const i=queue.findIndex(c=>String(c.id)===$('club').value);
- if(i>0)queue.unshift(...queue.splice(i,1));
-}
-function reset(){limit=24;prioritize();show()}
+function reset(){limit=24;show()}
 $('query').oninput=reset;$('club').onchange=reset;$('belt').onchange=reset;$('reload').onclick=()=>sync();
 const dialog=$('dialog');
 function panel(title,html){
@@ -168,11 +144,11 @@ function manage(){
   e.preventDefault();if(busy)return;
   const id=$('which').value,password=$('pw').value;$('pw').value='';lock(true);$('err').textContent='Đang đăng nhập…';
   try{
-   const d=await api({action:'login',id,password,withList:true},true);
-   const data=d.list||await api({action:'list',token:d.token},true);
+   const d=await api({action:'login',id,password,withList:true});
+   const data=d.list||await api({action:'list',token:d.token});
    if(String(data.club.id)!==id||!d.token)throw Error('Không xác định được phiên võ đường.');
    const rows=parse(data);
-   session={token:d.token,rows,club:data.club};stamps.set(id,Date.now());replaceClub(id,rows);
+   session={token:d.token,rows,club:data.club};
    expiry=setTimeout(()=>{if(!busy)logout();else expiry=setTimeout(logout,65000)},30*60*1000);
    editor();
   }catch(e){$('err').textContent=e.message}
@@ -208,38 +184,39 @@ function editor(selected='',msg=''){
 }
 async function write(row,title,url){
  if(busy||!session)return;
- const {token,club,rows}=session,id=String(club.id);
+ const {token}=session;
  lock(true);$('err').textContent='Đang lưu…';
  try{
-  const out=await api({action:'update',token,rowId:row.id,version:row.version,values:{[TITLE]:title,[LINK]:url}},true);
+  const out=await api({action:'update',token,rowId:row.id,version:row.version,values:{[TITLE]:title,[LINK]:url}});
   if(out.row?.id!==row.id||out.row.values[TITLE]!==title||out.row.values[LINK]!==url)throw Error('Chưa xác minh được kết quả. Đăng nhập lại để kiểm tra.');
   Object.assign(row,{version:out.row.version,title,url});
-  stamps.set(id,Date.now());replaceClub(id,rows);
+
   editor(row.id,url?'Đã lưu bài của '+row.name+'.':'Đã gỡ bài của '+row.name+'.');
+  const notice=document.createElement('p');
+  notice.innerHTML='Đã ghi vào bảng võ đường. Để thay đổi xuất hiện trong thư viện, hãy vào <a href="admin.html" target="_blank" rel="noopener">Quản trị dữ liệu</a> và cập nhật.';
+  $('panel').querySelector('[role=status]').after(notice);
  }catch(e){$('err').textContent=e.message+' Nếu dữ liệu đã đổi, hãy đăng xuất rồi đăng nhập lại.'}
  finally{lock(false)}
 }
 $('admin').onclick=manage;
-sync(true);
+sync();
 
 
 
 $('excel').onclick=()=>{
  const {results,all,filtered}=catalog();
  if(loading||!all.length)return;
- const missing=clubs.filter(c=>failed.has(String(c.id))).map(c=>c.name);
- const warning=missing.length?'<p class="warning">Danh sách chưa đầy đủ. Chưa tải được '+esc(missing.join(', '))+'. Bạn có thể đóng cửa sổ và bấm Làm mới để thử lại.</p>':'';
- panel('Xuất danh sách Excel',warning+
+ panel('Xuất danh sách Excel',
   '<p>Tệp .xlsx gồm tên bài, họ tên võ sinh, võ đường, cấp đai môn phái và liên kết mở bài trên Google Drive.</p>'+
   '<div class="download-options">'+
   (filtered?'<button id="filteredExport" '+(results.length?'':'disabled')+'>Tải kết quả đã lọc ('+results.length+' bài)</button>':'')+
-  '<button id="allExport" class="'+(filtered&&results.length?'soft':'')+'">Tải '+(missing.length?'danh sách hiện có':'toàn bộ')+' ('+all.length+' bài)</button></div>');
+  '<button id="allExport" class="'+(filtered&&results.length?'soft':'')+'">Tải toàn bộ ('+all.length+' bài)</button></div>');
  async function download(rows,subset){
   if(busy)return;
   lock(true);
   try{
    const {saveExcel}=await import('./excel.js?v=1');
-   saveExcel(rows.map(r=>({name:r.name,title:r.title,club:r.club,belt:r.belt,url:drive(r.url)})),subset,missing);
+   saveExcel(rows.map(r=>({name:r.name,title:r.title,club:r.club,belt:r.belt,url:drive(r.url)})),subset,[]);
    dialog.close();
   }catch{
    $('err').textContent='Chưa tạo được tệp Excel. Vui lòng tải lại trang và thử lại.';

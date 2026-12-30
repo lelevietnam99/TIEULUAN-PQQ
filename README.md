@@ -11,15 +11,23 @@
 
 Mỗi võ sinh có một bài. **Gỡ bài** chỉ xóa nội dung hai cột Tên bài Tiểu luận và Link bài Tiểu luận. Hồ sơ võ sinh và tệp gốc trên Drive được giữ nguyên.
 
+## Cập nhật bản công khai
+
+1. Sau khi quản trị viên sửa bài, vào [Quản trị dữ liệu](https://lelevietnam99.github.io/TIEULUAN-PQQ/admin.html) và bấm **Cập nhật dữ liệu**. Nếu vừa sửa trực tiếp trong Sheets, chờ khoảng một phút để API CLB làm mới.
+2. Đăng nhập tài khoản GitHub có quyền ghi vào repo. Bấm **Run workflow**, giữ nhánh **main**, rồi bấm **Run workflow** để xác nhận. Chỉ chọn cho phép danh sách trống nếu đã gỡ bài cuối cùng.
+3. Quay lại trang quản trị để xem ngày giờ công bố mới. Nếu đã đóng trang, có thể mở lại và bấm **Kiểm tra lại**.
+4. Nếu lượt chạy thất bại, mở nhật ký trên GitHub. Khi thiếu võ đường, thiếu cột hoặc link sai, sửa dữ liệu nguồn rồi chạy lại. Nếu chỉ bước xuất bản Pages lỗi, chạy lại bước đó.
+
 ## Tra cứu
 
 Tìm theo họ tên hoặc nhan đề, có dấu hoặc không dấu. Có thể lọc theo võ đường và cấp đai môn phái. Chọn thẻ bài để xem, sao chép liên kết hoặc mở tệp. Ảnh bị thiếu hoặc không tải được sẽ được thay bằng chữ cái đầu của tên.
 
 ## Dữ liệu và quyền riêng tư
 
-- Trang đọc danh sách qua API CLB của môn phái. Dữ liệu từng võ đường hiện dần. Chọn một võ đường để ưu tiên tải. Nút **Làm mới** bỏ qua bản lưu tạm 3 phút của tab. API CLB có thể lưu thông tin tối đa 60 giây khi sửa trực tiếp trên Google Sheets.
+- Trang chính chỉ đọc `data.json`. Làm mới tải lại bản đã công bố. Quản lý bài dùng mật khẩu võ đường, ghi vào bảng nguồn và không tự đổi danh sách công khai.
+- Tệp JSON và lịch sử GitHub là công khai. Chỉ xuất võ sinh có liên kết bài. Gỡ bài không xóa lịch sử Git hoặc thu hồi quyền trên Drive.
 - Thông tin tác giả, ảnh, cấp đai, võ đường, tên bài và liên kết hiển thị công khai. Chỉ nhập nội dung được phép công bố, đặc biệt với võ sinh nhỏ tuổi. Quyền đọc tài liệu do chủ tệp quản lý trên Google Drive. Gỡ liên kết không thu hồi quyền đã cấp trên Drive.
-- Mã nguồn trang tĩnh không chứa danh sách võ sinh hoặc mật khẩu. Phiên quản lý chỉ giữ trong bộ nhớ trang. API kiểm tra quyền theo võ đường và phiên bản hồ sơ khi cập nhật. Khi có xung đột, đăng xuất và đăng nhập lại để xem bản mới.
+- Trang không lưu mật khẩu trong mã nguồn. Phiên quản lý chỉ giữ trong bộ nhớ trang. API kiểm tra quyền theo võ đường và phiên bản hồ sơ khi cập nhật. Khi có xung đột, đăng xuất và đăng nhập lại để xem bản mới.
 - Khi mở thêm võ đường, thêm đúng hai tiêu đề trên vào hàng 1 của tab mới. Trang nhận diện theo tiêu đề. Không dùng chung cột Link bài dự thi.
 
 ## Chạy thử
@@ -28,6 +36,6 @@ Chạy `python -m http.server 3000 --bind 127.0.0.1` từ thư mục repo rồi 
 
 ## Xuất danh sách Excel
 
-Sau khi trang tổng hợp xong, chọn **Xuất Excel → Tải toàn bộ**. Nếu đang tìm kiếm hoặc lọc theo võ đường, cấp đai, bạn có thể chọn **Tải kết quả đã lọc**. Tệp bao gồm cả các bài chưa hiển thị trên màn hình. Trong cột Google Drive, bấm **Mở bài trên Drive** để đọc bài theo quyền được cấp.
+Chọn **Xuất Excel → Tải toàn bộ**. Nếu đang tìm kiếm hoặc lọc theo võ đường, cấp đai, bạn có thể chọn **Tải kết quả đã lọc**. Tệp bao gồm cả các bài chưa hiển thị trên màn hình. Trong cột Google Drive, bấm **Mở bài trên Drive** để đọc bài theo quyền được cấp.
 
-Nếu một số võ đường chưa tải được, trang sẽ cảnh báo trước khi xuất và ghi tên các võ đường đó ở cuối bảng. Bấm **Làm mới** để thử tải đủ. Khi chưa có bài nào, nút xuất được vô hiệu hóa. Tệp được tạo trong trình duyệt và chỉ chứa danh sách cùng liên kết, không kèm tài liệu gốc.
+Khi chưa có bài nào, nút xuất được vô hiệu hóa. Tệp được tạo trong trình duyệt và chỉ chứa danh sách cùng liên kết, không kèm tài liệu gốc.
