@@ -5,15 +5,25 @@
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
 <title>Quản trị tiểu luận · Phật Quang Quyền</title>
-<link rel="stylesheet" href="style.css?v=snapshot1">
+<link rel="stylesheet" href="style.css?v=orbit4">
 <header><div class="wrap bar">
 <a class="brand" href="./"><svg viewBox="0 0 48 48" width="44" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="24" cy="24" r="22"/><path d="M24 32Q10 29 10 17Q23 18 24 32Q25 18 38 17Q38 29 24 32ZM19 21Q19 16 24 10Q29 16 29 21M11 32Q24 38 37 32"/></svg><div>Phật Quang Quyền<small>THƯ VIỆN MÔN PHÁI</small></div></a>
 <a class="back" href="./">← Thư viện</a>
 </div></header>
 <main class="console wrap">
 <div class="kicker">PHẬT QUANG QUYỀN</div>
-<h1>Quản trị dữ liệu</h1>
-<p>Tổng hợp bài từ các võ đường và cập nhật danh sách cho người đọc.</p>
+<h1>Quản trị <em>tiểu luận</em></h1>
+<section class="snapshot bar"><div><h2>Bài viết của võ sinh</h2><p>Thêm, sửa hoặc gỡ bài bằng mật khẩu võ đường.</p></div><button id="admin">＋ Thêm tiểu luận</button></section>
+<section class="snapshot" id="access" hidden>
+<h2>Cập nhật thư viện</h2>
+<p>Đăng nhập để công bố danh sách mới từ các võ đường.</p><form id="login">
+<label for="password">Mật khẩu quản trị tiểu luận</label>
+<input type="password" autocomplete="current-password" id="password" required maxlength="200" placeholder="Nhập mật khẩu">
+<button id="submit" type="submit">Đăng nhập</button>
+</form>
+<p role="alert" id="feedback"></p>
+</section>
+<div id="private" hidden>
 <section class="snapshot">
 <div class="bar"><h2>Bản đang công khai</h2><button class="soft" id="check">Kiểm tra lại</button></div>
 <div class="figures">
@@ -25,18 +35,17 @@
 </section>
 <section class="snapshot">
 <h2>Cập nhật thư viện</h2>
-<ol>
-<li>Nếu chưa đăng nhập, hãy <a href="https://github.com/login?return_to=%2Flelevietnam99%2FTIEULUAN-PQQ" target="_blank" rel="noopener noreferrer">đăng nhập GitHub</a> bằng tài khoản có quyền ghi vào TIEULUAN-PQQ rồi quay lại đây.</li>
-<li>Bấm <b>Cập nhật dữ liệu</b>. Trong tab GitHub, chọn <b>Run workflow</b>, giữ nhánh <b>main</b> và bấm <b>Run workflow</b> để xác nhận.</li>
-<li>Quay lại đây để xem thời điểm công bố mới. Quá trình chạy trên GitHub nên bạn có thể đóng trang sau khi xác nhận.</li>
-</ol>
+<p class="meta">Tổng hợp dữ liệu từ tất cả võ đường rồi xuất bản danh sách mới. Nếu thiếu võ đường, hệ thống giữ bản trước.</p>
+<label class="allow"><input type="checkbox" id="allow"> Cho phép danh sách trống nếu đã gỡ bài cuối cùng</label>
 <div class="actions">
-<a id="run" class="btn" target="_blank" rel="noopener noreferrer" href="https://github.com/lelevietnam99/TIEULUAN-PQQ/actions/workflows/cap-nhat.yml">Cập nhật dữ liệu ↗</a>
-<a class="btn soft" href="./">Xem thư viện</a>
+<button id="run" type="button">Cập nhật dữ liệu</button>
+<button class="soft" id="logout" type="button">Đăng xuất</button>
 </div>
-<p class="meta">Chỉ đánh dấu cho phép danh sách trống khi bạn đã chủ động gỡ bài cuối cùng. Nếu một võ đường không tải được, hệ thống giữ bản trước.</p>
 </section>
-<footer>Chỉ đưa lên thư viện những bài được phép công khai. Tệp JSON được lưu trong lịch sử GitHub. Quyền đọc tài liệu gốc do Google Drive quản lý.</footer>
+</div>
+<details class="snapshot" open><summary>Cập nhật dữ liệu qua GitHub</summary><p>Dành cho người có quyền ghi. Chọn Run workflow trên nhánh main rồi xác nhận. Chỉ cho phép danh sách trống nếu đã gỡ bài cuối cùng.</p><a href="https://github.com/lelevietnam99/TIEULUAN-PQQ/actions/workflows/cap-nhat.yml" target="_blank" rel="noopener">Mở GitHub Actions ↗</a></details><footer>Chỉ đưa lên thư viện những bài được phép công khai. Tệp JSON được lưu trong lịch sử GitHub. Quyền đọc tài liệu gốc do Google Drive quản lý.</footer>
 </main>
-<script src="admin.js"></script>
+<dialog id="dialog"><button id="close" aria-label="Đóng">×</button><div id="panel"></div><p id="err" role="alert"></p></dialog>
+<script src="admin.js?v=orbit4"></script>
 </html>
+

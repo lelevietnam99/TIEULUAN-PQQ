@@ -4,7 +4,7 @@
 
 ## Thêm hoặc sửa bài
 
-1. Chọn **Quản lý bài**, chọn võ đường và đăng nhập bằng mật khẩu quản trị võ đường hiện có.
+1. Vào **Quản trị**, chọn **Thêm tiểu luận**, chọn võ đường và đăng nhập bằng mật khẩu quản trị võ đường hiện có.
 2. Tìm võ sinh theo tên. Kiểm tra thứ tự, năm sinh và cấp đai khi trùng tên. Dấu ✓ chỉ người đã có liên kết.
 3. Điền tên bài và dán liên kết chia sẻ của một tệp Google Drive hoặc Google Docs. Chọn **Thêm tiểu luận** hoặc **Lưu thay đổi**.
 4. Chọn **Đăng xuất** khi hoàn tất.
@@ -13,17 +13,18 @@ Mỗi võ sinh có một bài. **Gỡ bài** chỉ xóa nội dung hai cột Tê
 
 ## Cập nhật bản công khai
 
-1. Sau khi quản trị viên sửa bài, vào [Quản trị dữ liệu](https://lelevietnam99.github.io/TIEULUAN-PQQ/admin.html) và bấm **Cập nhật dữ liệu**. Nếu vừa sửa trực tiếp trong Sheets, chờ khoảng một phút để API CLB làm mới.
+1. Sau khi quản trị viên sửa bài, vào [Quản trị dữ liệu](https://lelevietnam99.github.io/TIEULUAN-PQQ/admin.html) và mở **Cập nhật dữ liệu qua GitHub → Mở GitHub Actions**. Nếu vừa sửa trực tiếp trong Sheets, chờ khoảng một phút để API CLB làm mới.
 2. Đăng nhập tài khoản GitHub có quyền ghi vào repo. Bấm **Run workflow**, giữ nhánh **main**, rồi bấm **Run workflow** để xác nhận. Chỉ chọn cho phép danh sách trống nếu đã gỡ bài cuối cùng.
 3. Quay lại trang quản trị để xem ngày giờ công bố mới. Nếu đã đóng trang, có thể mở lại và bấm **Kiểm tra lại**.
 4. Nếu lượt chạy thất bại, mở nhật ký trên GitHub. Khi thiếu võ đường, thiếu cột hoặc link sai, sửa dữ liệu nguồn rồi chạy lại. Nếu chỉ bước xuất bản Pages lỗi, chạy lại bước đó.
 
 ## Tra cứu
 
-Tìm theo họ tên hoặc nhan đề, có dấu hoặc không dấu. Có thể lọc theo võ đường và cấp đai môn phái. Chọn thẻ bài để xem, sao chép liên kết hoặc mở tệp. Ảnh bị thiếu hoặc không tải được sẽ được thay bằng chữ cái đầu của tên.
+Tìm theo họ tên hoặc nhan đề, có dấu hoặc không dấu. Có thể lọc theo võ đường và cấp đai môn phái. Chọn tên bài trong bảng để xem, sao chép liên kết hoặc mở tệp. Ảnh bị thiếu hoặc không tải được sẽ được thay bằng chữ cái đầu của tên.
 
 ## Dữ liệu và quyền riêng tư
 
+- Nếu đã kết nối Web App, dùng mật khẩu quản trị tiểu luận trong mục Cập nhật thư viện. Máy chủ cần ESSAY_ACTIONS_TOKEN có quyền chạy Actions trên repo này. Không đưa thông tin xác thực vào mã trang web.
 - Trang chính chỉ đọc `data.json`. Làm mới tải lại bản đã công bố. Quản lý bài dùng mật khẩu võ đường, ghi vào bảng nguồn và không tự đổi danh sách công khai.
 - Tệp JSON và lịch sử GitHub là công khai. Chỉ xuất võ sinh có liên kết bài. Gỡ bài không xóa lịch sử Git hoặc thu hồi quyền trên Drive.
 - Thông tin tác giả, ảnh, cấp đai, võ đường, tên bài và liên kết hiển thị công khai. Chỉ nhập nội dung được phép công bố, đặc biệt với võ sinh nhỏ tuổi. Quyền đọc tài liệu do chủ tệp quản lý trên Google Drive. Gỡ liên kết không thu hồi quyền đã cấp trên Drive.
@@ -39,3 +40,4 @@ Chạy `python -m http.server 3000 --bind 127.0.0.1` từ thư mục repo rồi 
 Chọn **Xuất Excel → Tải toàn bộ**. Nếu đang tìm kiếm hoặc lọc theo võ đường, cấp đai, bạn có thể chọn **Tải kết quả đã lọc**. Tệp bao gồm cả các bài chưa hiển thị trên màn hình. Trong cột Google Drive, bấm **Mở bài trên Drive** để đọc bài theo quyền được cấp.
 
 Khi chưa có bài nào, nút xuất được vô hiệu hóa. Tệp được tạo trong trình duyệt và chỉ chứa danh sách cùng liên kết, không kèm tài liệu gốc.
+

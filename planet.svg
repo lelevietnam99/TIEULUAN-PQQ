@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-240 -150 480 300">
+<defs>
+<radialGradient id="a" cx=".27" cy=".16" r=".87"><stop stop-color="#effdff"/><stop offset=".13" stop-color="#87dbff"/><stop offset=".37" stop-color="#6386ff"/><stop offset=".59" stop-color="#7251ce"/><stop offset=".8" stop-color="#281957"/><stop offset=".96" stop-color="#100f32"/><stop offset="1" stop-color="#53339e"/></radialGradient>
+<linearGradient id="b"><stop stop-color="#8acaff"/><stop offset=".32" stop-color="#f5f6ff"/><stop offset=".75" stop-color="#bc85ff"/><stop offset="1" stop-color="#7269fb"/></linearGradient>
+<radialGradient id="c"><stop stop-color="#656dff"/><stop offset="1" stop-color="#687dff" stop-opacity="0"/></radialGradient>
+<clipPath id="d"><circle r="92"/></clipPath>
+<filter id="n"><feTurbulence baseFrequency=".013 .14" numOctaves="4" seed="17"/><feColorMatrix type="saturate" values="0"/></filter>
+<g id="rings" stroke="url(#b)" fill="none">
+<ellipse rx="183" ry="38" stroke-width="14" opacity=".47"/>
+<ellipse rx="194" ry="42" stroke-width="3"/>
+<ellipse rx="205" ry="46" opacity=".6"/>
+<ellipse rx="161" ry="29" stroke-width="3" opacity=".6"/>
+<ellipse rx="149" ry="25" opacity=".5"/>
+<ellipse rx="178" ry="37" stroke-width="2"/>
+</g>
+<clipPath id="front"><path d="M-220 0H220V80H-220Z"/></clipPath>
+</defs>
+<circle r="150" fill="url(#c)"/>
+<g transform="rotate(-21)">
+<use href="#rings"/>
+<circle r="92" fill="url(#a)"/>
+<g clip-path="url(#d)" style="mix-blend-mode:soft-light"><rect x="-96" y="-96" width="192" height="192" filter="url(#n)" opacity=".8"/><path d="M-100 0Q0 60 100 0" fill="none" stroke="#141235" stroke-width="12" opacity=".6"/></g>
+<use href="#rings" clip-path="url(#front)"/>
+</g>
+<circle cx="132" cy="59" r="14" fill="url(#a)"/><circle cx="-138" cy="-46" r="6" fill="url(#a)"/>
+<path d="M-174 -106l2 9 8 2-8 2-2 9-2-9-8-2 8-2zM109 81l1 6 6 1-6 2-1 6-2-6-6-2 6-1z" fill="white"/>
+</svg>
