@@ -1,6 +1,6 @@
 'use strict';
 const $=id=>document.getElementById(id);
-const endpoint='';
+const endpoint='https://script.google.com/macros/s/AKfycbxf7EpRIQujZ8w7xT0xWEqXpoRNLdWihfTkwwgUouzV2fq4tb9_CDCMfpgzddNTaXWa/exec';
 if(endpoint){ $('access').hidden=false; document.querySelector('details').open=false; }
 if(!endpoint){
  $('private').hidden=false;
@@ -284,4 +284,5 @@ $('admin').onclick=manage;
 
 dialog.addEventListener('close',()=>{clearTimeout(expiry);session=null});
 })();
+
 
