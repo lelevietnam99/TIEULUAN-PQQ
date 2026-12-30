@@ -6,11 +6,11 @@ import os
 from pathlib import Path
 import re
 import time
-from urllib.parse import urlencode, urlsplit, parse_qs
+from urllib.parse import urlencode, urlsplit
 from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
-API = re.search(r"const API='(https://script.google.com/macros/s/[\w-]+/exec)'", (ROOT/'app.js').read_text('utf-8'))[1]
+API = re.search(r"const API='(https://script.google.com/macros/s/[\w-]+/exec)'", (ROOT/'admin.js').read_text('utf-8'))[1]
 TITLE, LINK = 'Tên bài Tiểu luận', 'Link bài Tiểu luận'
 
 
@@ -36,20 +36,16 @@ def photo(value):
 
 
 def public_link(value):
+    if re.search(r'[\s\\\x00-\x1f\x7f]',value):
+        return ''
     try:
         url=urlsplit(value)
+        if url.scheme not in ('https','http') or not url.hostname or '@' in url.netloc:
+            return ''
+        _ = url.port  # Reject invalid port numbers.
     except ValueError:
         return ''
-    if url.scheme!='https' or any(c.isspace() for c in value):
-        return ''
-    if url.netloc=='drive.google.com':
-        if re.match(r'^/file/(?:u/\d+/)?d/[\w-]+(?:/|$)',url.path,re.ASCII):
-            return value
-        if url.path in ('/open','/uc') and re.fullmatch(r'[\w-]+',parse_qs(url.query).get('id',[''])[0],re.ASCII):
-            return value
-    if url.netloc=='docs.google.com' and re.match(r'^/(document|presentation|spreadsheets|drawings)/(?:u/\d+/)?d/[\w-]+(?:/|$)',url.path,re.ASCII):
-        return value
-    return ''
+    return value
 
 
 def collect(club):

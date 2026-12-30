@@ -158,15 +158,6 @@ let clubs=[],busy=false,session=null;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const fold=s=>String(s??'').toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/đ/g,'d').trim().replace(/\s+/g,' ');
 const cmp=(a,b)=>a.localeCompare(b,'vi',{numeric:true});
-function drive(value){
- try{
-  const u=new URL(value);
-  if(u.protocol!=='https:'||u.username||u.password||u.port)return '';
-  const g=u.hostname==='drive.google.com' && (/^\/file\/(?:u\/\d+\/)?d\/[\w-]+/.test(u.pathname)||(/^\/(open|uc)$/.test(u.pathname)&&/^[\w-]+$/.test(u.searchParams.get('id')||'')));
-  const d=u.hostname==='docs.google.com'&&/^\/(document|presentation|spreadsheets|drawings)\/(?:u\/\d+\/)?d\/[\w-]+/.test(u.pathname);
-  return g||d?u.href:'';
- }catch{return ''}
-}
 function photo(s){
  const id=s.match(/(?:\/d\/|[?&]id=|^)([\w-]{20,})(?:[/?&#]|$)/)?.[1];
  if(id)return 'https://drive.google.com/thumbnail?sz=w240&id='+id;
@@ -253,14 +244,14 @@ function editor(selected='',msg=''){
   $('err').textContent='';
   const r=rows.find(x=>x.id&&String(x.id)===$('who').value);
   if(!r){$('form').innerHTML='<p>'+( $('who').options.length===1?'Không có võ sinh phù hợp.':'Dấu ✓ cho biết võ sinh đã có bài.')+'</p>';return}
-  $('form').innerHTML=person(r)+'<form id="save"><label>Tên bài tiểu luận<input required maxlength="300" id="title" value="'+esc(r.title)+'"></label><label>Link bài Tiểu luận<input type="url" id="link" required maxlength="500" placeholder="https://drive.google.com/file/d/…" value="'+esc(r.url)+'"></label><p>Tên, ảnh, cấp đai, võ đường và liên kết bài sẽ hiện công khai. Chỉ lưu bài được phép chia sẻ. Trang không thay đổi quyền Drive.</p><div class="actions"><button>'+(r.url?'Lưu thay đổi':'Thêm tiểu luận')+'</button>'+(r.url||r.title?'<button type="button" class="danger" id="remove">Gỡ bài</button>':'')+'</div></form>';
+  $('form').innerHTML=person(r)+'<form id="save"><label>Tên bài tiểu luận<input required maxlength="300" id="title" value="'+esc(r.title)+'"></label><label>Liên kết bài nộp (tệp, thư mục hoặc trang web)<input type="url" id="link" required maxlength="500" placeholder="https://drive.google.com/drive/folders/…" value="'+esc(r.url)+'"></label><p>Tên, ảnh, cấp đai, võ đường và liên kết bài sẽ hiện công khai. Chỉ lưu bài được phép chia sẻ. Nếu gửi thư mục, hãy kiểm tra quyền xem của tất cả tài liệu bên trong.</p><div class="actions"><button>'+(r.url?'Lưu thay đổi':'Thêm tiểu luận')+'</button>'+(r.url||r.title?'<button type="button" class="danger" id="remove">Gỡ bài</button>':'')+'</div></form>';
   $('save').onsubmit=e=>{
    e.preventDefault();
-   const title=$('title').value.trim(),link=drive($('link').value.trim());
-   if(!title||/^[=+@-]/.test(title)||!link){$('err').textContent='Nhập tên bài hợp lệ và liên kết HTTPS của một tệp Google Drive hoặc Google Docs.';return}
+   const title=$('title').value.trim(),link=$('link').value.trim();
+   if(!title||/^[=+@-]/.test(title)||!essayLink(link)){$('err').textContent='Nhập tên bài hợp lệ và liên kết bắt đầu bằng https:// hoặc http://.';return}
    write(r,title,link);
   };
-  if($('remove'))$('remove').onclick=()=>{if(confirm('Gỡ tên bài và liên kết của '+r.name+'? Hồ sơ võ sinh và tệp Drive vẫn được giữ nguyên.'))write(r,'','')};
+  if($('remove'))$('remove').onclick=()=>{if(confirm('Gỡ tên bài và liên kết của '+r.name+'? Hồ sơ võ sinh và tài liệu gốc vẫn được giữ nguyên.'))write(r,'','')};
  }
  $('find').oninput=choose;$('who').onchange=form;choose();
 }

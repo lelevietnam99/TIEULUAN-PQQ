@@ -5,15 +5,6 @@ const fold=s=>String(s??'').toLowerCase().normalize('NFD').replace(/\p{M}/gu,'')
 const cmp=(a,b)=>a.localeCompare(b,'vi',{numeric:true});
 let clubs=[],busy=false,limit=24,loading=false,updatedAt='',loadError=false;
 const lists=new Map();
-function drive(value){
- try{
-  const u=new URL(value);
-  if(u.protocol!=='https:'||u.username||u.password||u.port)return '';
-  const g=u.hostname==='drive.google.com' && (/^\/file\/(?:u\/\d+\/)?d\/[\w-]+/.test(u.pathname)||(/^\/(open|uc)$/.test(u.pathname)&&/^[\w-]+$/.test(u.searchParams.get('id')||'')));
-  const d=u.hostname==='docs.google.com'&&/^\/(document|presentation|spreadsheets|drawings)\/(?:u\/\d+\/)?d\/[\w-]+/.test(u.pathname);
-  return g||d?u.href:'';
- }catch{return ''}
-}
 function photo(s){
  const id=s.match(/(?:\/d\/|[?&]id=|^)([\w-]{20,})(?:[/?&#]|$)/)?.[1];
  if(id)return 'https://drive.google.com/thumbnail?sz=w240&id='+id;
@@ -83,7 +74,7 @@ async function sync(){
   const groups=new Map(next.map(c=>[String(c.id),[]]));
   for(const r of d.data){
    const cid=String(r.cid);
-   if(!groups.has(cid)||!r.name||!drive(r.url))throw Error();
+   if(!groups.has(cid)||!r.name||!essayLink(r.url))throw Error();
    groups.get(cid).push({...r,cid,club:names.get(cid),image:photo(r.image||'')});
   }
   const prev=$('club').value;
@@ -112,8 +103,8 @@ dialog.oncancel=e=>{if(busy)e.preventDefault()};
 $('close').onclick=()=>dialog.close();
 dialog.onclose=()=>{$('panel').replaceChildren();lock(false)};
 function detailView(r){
- const link=drive(r.url);
- panel(r.title||'Tiểu luận của '+r.name,person(r)+(link?'<p>Liên kết Google Drive</p><a href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">'+esc(link)+'</a><div class="actions"><a class="btn" href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">Mở bài trên Drive ↗</a><button id="copy" class="soft">Sao chép</button></div>':'<p>Liên kết chưa hợp lệ. Hãy liên hệ quản trị võ đường để cập nhật.</p>'));
+ const link=essayLink(r.url);
+ panel(r.title||'Tiểu luận của '+r.name,person(r)+(link?'<p>Liên kết bài nộp</p><a href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">'+esc(link)+'</a><div class="actions"><a class="btn" href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">Mở liên kết ↗</a><button id="copy" class="soft">Sao chép</button></div>':'<p>Liên kết chưa hợp lệ. Hãy liên hệ quản trị võ đường để cập nhật.</p>'));
  if(link)$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(link);$('copy').textContent='Đã sao chép'}catch{$('err').textContent='Hãy chọn và sao chép đường dẫn phía trên.'}};
 }
 sync();
@@ -121,7 +112,7 @@ $('excel').onclick=()=>{
  const {results,all,filtered}=catalog();
  if(loading||!all.length)return;
  panel('Xuất danh sách Excel',
-  '<p>Tệp .xlsx gồm tên bài, họ tên võ sinh, võ đường, cấp đai môn phái và liên kết mở bài trên Google Drive.</p>'+
+  '<p>Tệp .xlsx gồm tên bài, họ tên võ sinh, võ đường, cấp đai môn phái và liên kết bài nộp.</p>'+
   '<div class="download-options">'+
   (filtered?'<button id="filteredExport" '+(results.length?'':'disabled')+'>Tải kết quả đã lọc ('+results.length+' bài)</button>':'')+
   '<button id="allExport" class="'+(filtered&&results.length?'soft':'')+'">Tải toàn bộ ('+all.length+' bài)</button></div>');
@@ -129,8 +120,8 @@ $('excel').onclick=()=>{
   if(busy)return;
   lock(true);
   try{
-   const {saveExcel}=await import('./excel.js?v=1');
-   saveExcel(rows.map(r=>({name:r.name,title:r.title,club:r.club,belt:r.belt,url:drive(r.url)})),subset,[]);
+   const {saveExcel}=await import('./excel.js?v=2');
+   saveExcel(rows.map(r=>({name:r.name,title:r.title,club:r.club,belt:r.belt,url:essayLink(r.url)})),subset,[]);
    dialog.close();
   }catch{
    $('err').textContent='Chưa tạo được tệp Excel. Vui lòng tải lại trang và thử lại.';

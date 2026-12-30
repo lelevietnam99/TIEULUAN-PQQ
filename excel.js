@@ -73,7 +73,7 @@ export function saveExcel(entries,subset,missing){
  const label=subset?'Kết quả đã lọc':missing.length?'Danh sách hiện có':'Toàn bộ danh sách';
  const subtitle=label+'   •   '+entries.length+' bài   •   Ngày xuất '+date+(missing.length?'   •   Chưa tải được '+missing.length+' võ đường (xem cuối bảng)':'');
  const body=[row(1,34,cell('A1','PHẬT QUANG QUYỀN    /    DANH SÁCH TIỂU LUẬN',1)),row(2,25,cell('A2',subtitle,2))];
- const headers=['STT','Tên bài tiểu luận','Họ tên võ sinh','Võ đường','Cấp đai môn phái','Google Drive'];
+ const headers=['STT','Tên bài tiểu luận','Họ tên võ sinh','Võ đường','Cấp đai môn phái','Liên kết bài nộp'];
  body.push(row(3,30,headers.map((v,i)=>cell('ABCDEF'[i]+3,v,3)).join('')));
  const links=[],targets=[];
  entries.forEach((r,i)=>{
@@ -86,7 +86,7 @@ export function saveExcel(entries,subset,missing){
    links.push(`<hyperlink ref="F${n}" r:id="r${n}"/>`);
    targets.push(relationship(n,'hyperlink',r.url,true));
   }
-  cells+=cell('F'+n,r.url?'Mở bài trên Drive':'Link không hợp lệ',r.url?6+odd:4+odd);
+  cells+=cell('F'+n,r.url?'Mở liên kết':'Link không hợp lệ',r.url?6+odd:4+odd);
   body.push(row(n,height,cells));
  });
  const end=entries.length+3;

@@ -6,7 +6,7 @@
 
 1. Vào **Quản trị**, chọn **Thêm tiểu luận**, chọn võ đường và đăng nhập bằng mật khẩu quản trị võ đường hiện có.
 2. Tìm võ sinh theo tên. Kiểm tra thứ tự, năm sinh và cấp đai khi trùng tên. Dấu ✓ chỉ người đã có liên kết.
-3. Điền tên bài và dán liên kết chia sẻ của một tệp Google Drive hoặc Google Docs. Chọn **Thêm tiểu luận** hoặc **Lưu thay đổi**.
+3. Điền tên bài và dán liên kết HTTP hoặc HTTPS của tệp, thư mục Drive hoặc trang web. Chọn **Thêm tiểu luận** hoặc **Lưu thay đổi**.
 4. Chọn **Đăng xuất** khi hoàn tất.
 
 Mỗi võ sinh có một bài. **Gỡ bài** chỉ xóa nội dung hai cột Tên bài Tiểu luận và Link bài Tiểu luận. Hồ sơ võ sinh và tệp gốc trên Drive được giữ nguyên.
@@ -27,7 +27,7 @@ Tìm theo họ tên hoặc nhan đề, có dấu hoặc không dấu. Có thể 
 - Nếu đã kết nối Web App, dùng mật khẩu quản trị tiểu luận trong mục Cập nhật thư viện. Máy chủ cần ESSAY_ACTIONS_TOKEN có quyền chạy Actions trên repo này. Không đưa thông tin xác thực vào mã trang web.
 - Trang chính chỉ đọc `data.json`. Làm mới tải lại bản đã công bố. Quản lý bài dùng mật khẩu võ đường, ghi vào bảng nguồn và không tự đổi danh sách công khai.
 - Tệp JSON và lịch sử GitHub là công khai. Chỉ xuất võ sinh có liên kết bài. Gỡ bài không xóa lịch sử Git hoặc thu hồi quyền trên Drive.
-- Thông tin tác giả, ảnh, cấp đai, võ đường, tên bài và liên kết hiển thị công khai. Chỉ nhập nội dung được phép công bố, đặc biệt với võ sinh nhỏ tuổi. Quyền đọc tài liệu do chủ tệp quản lý trên Google Drive. Gỡ liên kết không thu hồi quyền đã cấp trên Drive.
+- Thông tin tác giả, ảnh, cấp đai, võ đường, tên bài và liên kết hiển thị công khai. Chỉ nhập nội dung được phép công bố, đặc biệt với võ sinh nhỏ tuổi. Chủ tài liệu quản lý quyền truy cập. Kiểm tra nội dung cả thư mục trước khi chia sẻ. Gỡ liên kết không thu hồi quyền đã cấp trên Drive.
 - Trang không lưu mật khẩu trong mã nguồn. Phiên quản lý chỉ giữ trong bộ nhớ trang. API kiểm tra quyền theo võ đường và phiên bản hồ sơ khi cập nhật. Khi có xung đột, đăng xuất và đăng nhập lại để xem bản mới.
 - Khi mở thêm võ đường, thêm đúng hai tiêu đề trên vào hàng 1 của tab mới. Trang nhận diện theo tiêu đề. Không dùng chung cột Link bài dự thi.
 
@@ -37,7 +37,7 @@ Chạy `python -m http.server 3000 --bind 127.0.0.1` từ thư mục repo rồi 
 
 ## Xuất danh sách Excel
 
-Chọn **Xuất Excel → Tải toàn bộ**. Nếu đang tìm kiếm hoặc lọc theo võ đường, cấp đai, bạn có thể chọn **Tải kết quả đã lọc**. Tệp bao gồm cả các bài chưa hiển thị trên màn hình. Trong cột Google Drive, bấm **Mở bài trên Drive** để đọc bài theo quyền được cấp.
+Chọn **Xuất Excel → Tải toàn bộ**. Nếu đang tìm kiếm hoặc lọc theo võ đường, cấp đai, bạn có thể chọn **Tải kết quả đã lọc**. Tệp bao gồm cả các bài chưa hiển thị trên màn hình. Trong cột Liên kết bài nộp, bấm **Mở liên kết** để đọc bài theo quyền được cấp.
 
 Khi chưa có bài nào, nút xuất được vô hiệu hóa. Tệp được tạo trong trình duyệt và chỉ chứa danh sách cùng liên kết, không kèm tài liệu gốc.
 
