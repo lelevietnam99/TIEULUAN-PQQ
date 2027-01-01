@@ -1,6 +1,6 @@
 {
   "status": "success",
-  "updatedAt": "2026-12-31T01:28:23+00:00",
+  "updatedAt": "2027-01-01T00:48:02+00:00",
   "clubs": [
     {
       "id": 1,
@@ -236,9 +236,17 @@
       "cid": "21",
       "name": "Thích Pháp Kiến",
       "title": "Tam Long Hý Nguyệt",
-      "url": "https://drive.google.com/drive/folders/1PmoPfHKnqIdSL9pMCcg9cR0N5xrmja4g?usp=sharing",
+      "url": "https://drive.google.com/drive/folders/19RwsTkA_ZHBxG9fJAox5ShW1s5NY9zJ3?usp=sharing",
       "belt": "Cấp 13 - Hoàng đai I",
       "image": "https://drive.google.com/thumbnail?sz=w240&id=1i0iOgWtiJE_Z_GZyc7YIuNPukYsqVlvM"
+    },
+    {
+      "cid": "25",
+      "name": "Trịnh Thị Văn Bình",
+      "title": "ĐẶC ĐIỂM KỸ THUẬT ĐÒN CHÂN TRONG VÕ CỔ TRUYỀN VÀ ỨNG DỤNG  TRONG THI ĐẤU",
+      "url": "https://drive.google.com/file/d/1QeuAaR_GSnMc6yLoLUO_YJGh11N5H1t6/view?usp=drive_link",
+      "belt": "Cấp 17 - Chuẩn Bạch Đai",
+      "image": "https://drive.google.com/thumbnail?sz=w240&id=1sQ_YHFfRSLiB8JjWy7luIHkdtB3oyvEh"
     }
   ]
 }
